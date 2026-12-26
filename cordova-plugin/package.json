@@ -1,6 +1,6 @@
 {
   "name": "cordova-plugin-c3-unityads",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Unity Ads (interstitial, rewarded and banner) for Construct 3 mobile exports. Native half of the sgtconti_unity_ads addon.",
   "cordova": {
     "id": "cordova-plugin-c3-unityads",

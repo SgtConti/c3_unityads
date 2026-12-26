@@ -42,7 +42,7 @@ const PLUGIN_CLASS = SDK.Plugins.sgtconti_unity_ads = class UnityAdsPlugin exten
 
 		this._info.AddCordovaPluginReference({
 			id: "cordova-plugin-c3-unityads",
-			version: "1.0.0",
+			version: "1.0.1",
 			plugin: this,
 			variables: [
 				["TRACKING_USAGE_DESCRIPTION", trackingDescription]
