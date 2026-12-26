@@ -25,7 +25,10 @@ jobs:
       - name: Check and package addon
         run: echo "PKG=$(python3 tools/build.py)" >> "$GITHUB_ENV"
 
+      # Only a spare copy (the addon is also in dist/ and attached to releases), so a full artifact
+      # storage does not fail the build.
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: c3addon
           path: ${{ env.PKG }}
