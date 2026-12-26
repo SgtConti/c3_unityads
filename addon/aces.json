@@ -1,0 +1,595 @@
+{
+	"sdk": {
+		"conditions": [
+			{
+				"id": "is-available",
+				"scriptName": "IsAvailable"
+			},
+			{
+				"id": "is-initialized",
+				"scriptName": "IsInitialized"
+			},
+			{
+				"id": "is-ad-open",
+				"scriptName": "IsAdOpen"
+			},
+			{
+				"id": "on-initialized",
+				"scriptName": "OnInitialized",
+				"isTrigger": true
+			},
+			{
+				"id": "on-initialization-failed",
+				"scriptName": "OnInitializationFailed",
+				"isTrigger": true
+			}
+		],
+		"actions": [
+			{
+				"id": "initialize",
+				"scriptName": "Initialize",
+				"isAsync": true
+			}
+		],
+		"expressions": [
+			{
+				"id": "placement-id",
+				"expressionName": "PlacementID",
+				"returnType": "string"
+			},
+			{
+				"id": "error-code",
+				"expressionName": "ErrorCode",
+				"returnType": "number"
+			},
+			{
+				"id": "error-message",
+				"expressionName": "ErrorMessage",
+				"returnType": "string"
+			},
+			{
+				"id": "sdk-version",
+				"expressionName": "SDKVersion",
+				"returnType": "string"
+			}
+		]
+	},
+	"privacy": {
+		"conditions": [
+			{
+				"id": "on-tracking-answered",
+				"scriptName": "OnTrackingAnswered",
+				"isTrigger": true
+			}
+		],
+		"actions": [
+			{
+				"id": "set-user-consent",
+				"scriptName": "SetUserConsent",
+				"isAsync": true,
+				"params": [
+					{
+						"id": "state",
+						"type": "combo",
+						"items": [
+							"yes",
+							"no"
+						],
+						"initialValue": "no"
+					}
+				]
+			},
+			{
+				"id": "set-user-opt-out",
+				"scriptName": "SetUserOptOut",
+				"isAsync": true,
+				"params": [
+					{
+						"id": "state",
+						"type": "combo",
+						"items": [
+							"yes",
+							"no"
+						],
+						"initialValue": "no"
+					}
+				]
+			},
+			{
+				"id": "set-non-behavioral",
+				"scriptName": "SetNonBehavioral",
+				"isAsync": true,
+				"params": [
+					{
+						"id": "state",
+						"type": "combo",
+						"items": [
+							"yes",
+							"no"
+						],
+						"initialValue": "no"
+					}
+				]
+			},
+			{
+				"id": "request-tracking",
+				"scriptName": "RequestTracking",
+				"isAsync": true
+			}
+		],
+		"expressions": [
+			{
+				"id": "tracking-status",
+				"expressionName": "TrackingStatus",
+				"returnType": "string"
+			}
+		]
+	},
+	"interstitial": {
+		"conditions": [
+			{
+				"id": "is-interstitial-ready",
+				"scriptName": "IsInterstitialReady",
+				"highlight": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string"
+					}
+				]
+			},
+			{
+				"id": "on-interstitial-loaded",
+				"scriptName": "OnInterstitialLoaded",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			},
+			{
+				"id": "on-interstitial-load-failed",
+				"scriptName": "OnInterstitialLoadFailed",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			},
+			{
+				"id": "on-interstitial-shown",
+				"scriptName": "OnInterstitialShown",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			},
+			{
+				"id": "on-interstitial-clicked",
+				"scriptName": "OnInterstitialClicked",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			},
+			{
+				"id": "on-interstitial-closed",
+				"scriptName": "OnInterstitialClosed",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			},
+			{
+				"id": "on-interstitial-show-failed",
+				"scriptName": "OnInterstitialShowFailed",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			},
+			{
+				"id": "on-interstitial-expired",
+				"scriptName": "OnInterstitialExpired",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			}
+		],
+		"actions": [
+			{
+				"id": "load-interstitial",
+				"scriptName": "LoadInterstitial",
+				"isAsync": true,
+				"highlight": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string"
+					}
+				]
+			},
+			{
+				"id": "show-interstitial",
+				"scriptName": "ShowInterstitial",
+				"isAsync": true,
+				"highlight": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string"
+					}
+				]
+			}
+		],
+		"expressions": [
+			{
+				"id": "ad-result",
+				"expressionName": "AdResult",
+				"returnType": "string"
+			}
+		]
+	},
+	"rewarded": {
+		"conditions": [
+			{
+				"id": "is-rewarded-ready",
+				"scriptName": "IsRewardedReady",
+				"highlight": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string"
+					}
+				]
+			},
+			{
+				"id": "on-rewarded-loaded",
+				"scriptName": "OnRewardedLoaded",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			},
+			{
+				"id": "on-rewarded-load-failed",
+				"scriptName": "OnRewardedLoadFailed",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			},
+			{
+				"id": "on-rewarded-shown",
+				"scriptName": "OnRewardedShown",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			},
+			{
+				"id": "on-rewarded-clicked",
+				"scriptName": "OnRewardedClicked",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			},
+			{
+				"id": "on-reward-earned",
+				"scriptName": "OnRewardEarned",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				],
+				"highlight": true
+			},
+			{
+				"id": "on-rewarded-closed",
+				"scriptName": "OnRewardedClosed",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			},
+			{
+				"id": "on-rewarded-show-failed",
+				"scriptName": "OnRewardedShowFailed",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			},
+			{
+				"id": "on-rewarded-expired",
+				"scriptName": "OnRewardedExpired",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			}
+		],
+		"actions": [
+			{
+				"id": "load-rewarded",
+				"scriptName": "LoadRewarded",
+				"isAsync": true,
+				"highlight": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string"
+					}
+				]
+			},
+			{
+				"id": "show-rewarded",
+				"scriptName": "ShowRewarded",
+				"isAsync": true,
+				"highlight": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string"
+					},
+					{
+						"id": "server-id",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			}
+		],
+		"expressions": []
+	},
+	"banner": {
+		"conditions": [
+			{
+				"id": "is-banner-visible",
+				"scriptName": "IsBannerVisible",
+				"params": [
+					{
+						"id": "placement",
+						"type": "string"
+					}
+				]
+			},
+			{
+				"id": "on-banner-loaded",
+				"scriptName": "OnBannerLoaded",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			},
+			{
+				"id": "on-banner-load-failed",
+				"scriptName": "OnBannerLoadFailed",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			},
+			{
+				"id": "on-banner-impression",
+				"scriptName": "OnBannerImpression",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			},
+			{
+				"id": "on-banner-clicked",
+				"scriptName": "OnBannerClicked",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			},
+			{
+				"id": "on-banner-show-failed",
+				"scriptName": "OnBannerShowFailed",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			},
+			{
+				"id": "on-banner-expired",
+				"scriptName": "OnBannerExpired",
+				"isTrigger": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string",
+						"initialValue": "\"\""
+					}
+				]
+			}
+		],
+		"actions": [
+			{
+				"id": "load-banner",
+				"scriptName": "LoadBanner",
+				"isAsync": true,
+				"highlight": true,
+				"params": [
+					{
+						"id": "placement",
+						"type": "string"
+					},
+					{
+						"id": "size",
+						"type": "combo",
+						"items": [
+							"auto",
+							"banner",
+							"full-banner",
+							"leaderboard",
+							"medium-rectangle"
+						],
+						"initialValue": "auto"
+					},
+					{
+						"id": "position",
+						"type": "combo",
+						"items": [
+							"top-left",
+							"top",
+							"top-right",
+							"left",
+							"center",
+							"right",
+							"bottom-left",
+							"bottom",
+							"bottom-right"
+						],
+						"initialValue": "bottom"
+					},
+					{
+						"id": "visibility",
+						"type": "combo",
+						"items": [
+							"visible",
+							"hidden"
+						],
+						"initialValue": "visible"
+					}
+				]
+			},
+			{
+				"id": "show-banner",
+				"scriptName": "ShowBanner",
+				"params": [
+					{
+						"id": "placement",
+						"type": "string"
+					}
+				]
+			},
+			{
+				"id": "hide-banner",
+				"scriptName": "HideBanner",
+				"params": [
+					{
+						"id": "placement",
+						"type": "string"
+					}
+				]
+			},
+			{
+				"id": "remove-banner",
+				"scriptName": "RemoveBanner",
+				"params": [
+					{
+						"id": "placement",
+						"type": "string"
+					}
+				]
+			}
+		],
+		"expressions": [
+			{
+				"id": "banner-width",
+				"expressionName": "BannerWidth",
+				"returnType": "number",
+				"params": [
+					{
+						"id": "placement",
+						"type": "string"
+					}
+				]
+			},
+			{
+				"id": "banner-height",
+				"expressionName": "BannerHeight",
+				"returnType": "number",
+				"params": [
+					{
+						"id": "placement",
+						"type": "string"
+					}
+				]
+			}
+		]
+	}
+}

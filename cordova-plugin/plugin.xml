@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        id="cordova-plugin-c3-unityads"
+        version="1.0.0">
+
+    <name>C3UnityAds</name>
+    <description>Unity Ads (interstitial, rewarded and banner) for Construct 3 mobile exports.</description>
+    <author>SgtConti</author>
+    <license>MIT</license>
+
+    <engines>
+        <engine name="cordova-android" version=">=12.0.0" />
+        <engine name="cordova-ios" version=">=7.0.0" />
+    </engines>
+
+    <js-module src="www/C3UnityAds.js" name="C3UnityAds">
+        <clobbers target="cordova.plugins.C3UnityAds" />
+    </js-module>
+
+    <platform name="android">
+        <!-- Permissions, activities and keep rules are merged in from the Unity Ads library itself. -->
+        <preference name="UNITY_ADS_ANDROID_VERSION" default="4.22.0" />
+        <framework src="com.unity3d.ads:unity-ads:$UNITY_ADS_ANDROID_VERSION" />
+
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="C3UnityAds">
+                <param name="android-package" value="com.sgtconti.unityads.C3UnityAds" />
+            </feature>
+        </config-file>
+
+        <source-file src="src/android/C3UnityAds.java" target-dir="src/com/sgtconti/unityads" />
+    </platform>
+
+    <platform name="ios">
+        <preference name="TRACKING_USAGE_DESCRIPTION" default="This identifier will be used to deliver personalized ads to you." />
+
+        <config-file target="config.xml" parent="/*">
+            <feature name="C3UnityAds">
+                <param name="ios-package" value="C3UnityAds" />
+            </feature>
+            <!-- cordova-ios 7 has no default Swift version, and the stub below needs one. -->
+            <preference name="SwiftVersion" value="5.0" />
+        </config-file>
+
+        <config-file target="*-Info.plist" parent="NSUserTrackingUsageDescription">
+            <string>$TRACKING_USAGE_DESCRIPTION</string>
+        </config-file>
+        <!-- Unity's own network ID. Add partner IDs from the Unity dashboard, see the README. -->
+        <config-file target="*-Info.plist" parent="SKAdNetworkItems">
+            <array>
+                <dict>
+                    <key>SKAdNetworkIdentifier</key>
+                    <string>4dzt52r2t5.skadnetwork</string>
+                </dict>
+            </array>
+        </config-file>
+
+        <header-file src="src/ios/C3UnityAds.h" />
+        <source-file src="src/ios/C3UnityAds.m" />
+        <source-file src="src/ios/C3UnityAdsSwiftStub.swift" />
+        <framework src="AppTrackingTransparency.framework" weak="true" />
+
+        <!-- 4.22.0 is the last version Unity publishes to CocoaPods; later ones are Swift Package only. -->
+        <podspec>
+            <config>
+                <source url="https://cdn.cocoapods.org/" />
+            </config>
+            <pods>
+                <pod name="UnityAds" spec="4.22.0" />
+            </pods>
+        </podspec>
+    </platform>
+</plugin>

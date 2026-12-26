@@ -1,0 +1,31 @@
+{
+  "name": "cordova-plugin-c3-unityads",
+  "version": "1.0.0",
+  "description": "Unity Ads (interstitial, rewarded and banner) for Construct 3 mobile exports. Native half of the sgtconti_unity_ads addon.",
+  "cordova": {
+    "id": "cordova-plugin-c3-unityads",
+    "platforms": [
+      "android",
+      "ios"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SgtConti/c3_unityads.git",
+    "directory": "cordova-plugin"
+  },
+  "keywords": [
+    "ecosystem:cordova",
+    "cordova-android",
+    "cordova-ios",
+    "construct-3",
+    "unity-ads"
+  ],
+  "author": "SgtConti",
+  "license": "MIT",
+  "files": [
+    "plugin.xml",
+    "www",
+    "src"
+  ]
+}

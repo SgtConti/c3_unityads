@@ -1,0 +1,575 @@
+{
+	"languageTag": "en-US",
+	"fileDescription": "Strings for the Unity Ads plugin.",
+	"text": {
+		"plugins": {
+			"sgtconti_unity_ads": {
+				"name": "Unity Ads",
+				"description": "Show Unity Ads interstitial, rewarded and banner ads in Android and iOS exports.",
+				"help-url": "https://github.com/SgtConti/c3_unityads",
+				"properties": {
+					"android-game-id": {
+						"name": "Android Game ID",
+						"desc": "The Game ID of your Android app, from the Unity Monetization dashboard."
+					},
+					"ios-game-id": {
+						"name": "iOS Game ID",
+						"desc": "The Game ID of your iOS app, from the Unity Monetization dashboard."
+					},
+					"test-mode": {
+						"name": "Test mode",
+						"desc": "Only show test ads, which earn nothing. Turn this off for the release build."
+					},
+					"initialize-on-start": {
+						"name": "Initialize on start",
+						"desc": "Initialize after 'On start of layout'. Turn off to use the 'Initialize' action instead, e.g. to ask for consent first."
+					},
+					"child-directed": {
+						"name": "Child-directed",
+						"desc": "The game is aimed at children, so only show contextual (non-behavioral) ads."
+					},
+					"debug-logging": {
+						"name": "Debug logging",
+						"desc": "Write detailed Unity Ads messages to the device log."
+					},
+					"tracking-description": {
+						"name": "iOS tracking message",
+						"desc": "The reason shown in the iOS App Tracking Transparency prompt. Do not use & or < in it, because Cordova does not escape them and the iOS build would fail."
+					}
+				},
+				"aceCategories": {
+					"sdk": "Unity Ads",
+					"privacy": "Privacy",
+					"interstitial": "Interstitial",
+					"rewarded": "Rewarded",
+					"banner": "Banner"
+				},
+				"conditions": {
+					"is-available": {
+						"list-name": "Is available",
+						"display-text": "Unity Ads is available",
+						"description": "True in Android and iOS exports. False in previews and on other platforms, where every load and show fails."
+					},
+					"is-initialized": {
+						"list-name": "Is initialized",
+						"display-text": "Unity Ads is initialized",
+						"description": "True once the Unity Ads SDK has initialized successfully."
+					},
+					"is-ad-open": {
+						"list-name": "Is full-screen ad open",
+						"display-text": "A full-screen ad is open",
+						"description": "True while an interstitial or rewarded ad covers the game."
+					},
+					"on-initialized": {
+						"list-name": "On initialized",
+						"display-text": "On initialized",
+						"description": "Triggered when the Unity Ads SDK has initialized successfully."
+					},
+					"on-initialization-failed": {
+						"list-name": "On initialization failed",
+						"display-text": "On initialization failed",
+						"description": "Triggered when the Unity Ads SDK could not initialize. See ErrorCode and ErrorMessage."
+					},
+					"on-tracking-answered": {
+						"list-name": "On tracking permission answered",
+						"display-text": "On tracking permission answered",
+						"description": "Triggered when 'Request tracking permission' has a result. See TrackingStatus."
+					},
+					"is-interstitial-ready": {
+						"list-name": "Is interstitial ready",
+						"display-text": "Interstitial [i]{0}[/i] is ready",
+						"description": "True if an interstitial ad is loaded and can be shown.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "The placement ID from the Unity dashboard, e.g. \"Rewarded_Android\"."
+							}
+						}
+					},
+					"on-interstitial-loaded": {
+						"list-name": "On interstitial loaded",
+						"display-text": "On interstitial loaded ([i]{0}[/i])",
+						"description": "Triggered when an interstitial ad has loaded and can be shown.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"on-interstitial-load-failed": {
+						"list-name": "On interstitial failed to load",
+						"display-text": "On interstitial failed to load ([i]{0}[/i])",
+						"description": "Triggered when an interstitial ad could not be loaded. See ErrorCode and ErrorMessage.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"on-interstitial-shown": {
+						"list-name": "On interstitial shown",
+						"display-text": "On interstitial shown ([i]{0}[/i])",
+						"description": "Triggered when an interstitial ad opens over the game.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"on-interstitial-clicked": {
+						"list-name": "On interstitial clicked",
+						"display-text": "On interstitial clicked ([i]{0}[/i])",
+						"description": "Triggered when the player clicks an interstitial ad.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"on-interstitial-closed": {
+						"list-name": "On interstitial closed",
+						"display-text": "On interstitial closed ([i]{0}[/i])",
+						"description": "Triggered when an interstitial ad closes. AdResult says whether it was completed or skipped.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"on-interstitial-show-failed": {
+						"list-name": "On interstitial failed to show",
+						"display-text": "On interstitial failed to show ([i]{0}[/i])",
+						"description": "Triggered when an interstitial ad could not be shown. See ErrorCode and ErrorMessage.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"on-interstitial-expired": {
+						"list-name": "On interstitial expired",
+						"display-text": "On interstitial expired ([i]{0}[/i])",
+						"description": "Triggered when a loaded interstitial ad was not shown in time. Load a new one.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"is-rewarded-ready": {
+						"list-name": "Is rewarded ad ready",
+						"display-text": "Rewarded ad [i]{0}[/i] is ready",
+						"description": "True if a rewarded ad is loaded and can be shown.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "The placement ID from the Unity dashboard, e.g. \"Rewarded_Android\"."
+							}
+						}
+					},
+					"on-rewarded-loaded": {
+						"list-name": "On rewarded ad loaded",
+						"display-text": "On rewarded ad loaded ([i]{0}[/i])",
+						"description": "Triggered when a rewarded ad has loaded and can be shown.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"on-rewarded-load-failed": {
+						"list-name": "On rewarded ad failed to load",
+						"display-text": "On rewarded ad failed to load ([i]{0}[/i])",
+						"description": "Triggered when a rewarded ad could not be loaded. See ErrorCode and ErrorMessage.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"on-rewarded-shown": {
+						"list-name": "On rewarded ad shown",
+						"display-text": "On rewarded ad shown ([i]{0}[/i])",
+						"description": "Triggered when a rewarded ad opens over the game.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"on-rewarded-clicked": {
+						"list-name": "On rewarded ad clicked",
+						"display-text": "On rewarded ad clicked ([i]{0}[/i])",
+						"description": "Triggered when the player clicks a rewarded ad.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"on-reward-earned": {
+						"list-name": "On reward earned",
+						"display-text": "On reward earned ([i]{0}[/i])",
+						"description": "Triggered once when the player has earned the reward. Give the reward here, not in 'On rewarded ad closed'.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"on-rewarded-closed": {
+						"list-name": "On rewarded ad closed",
+						"display-text": "On rewarded ad closed ([i]{0}[/i])",
+						"description": "Triggered when a rewarded ad closes. AdResult says whether it was completed or skipped.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"on-rewarded-show-failed": {
+						"list-name": "On rewarded ad failed to show",
+						"display-text": "On rewarded ad failed to show ([i]{0}[/i])",
+						"description": "Triggered when a rewarded ad could not be shown. See ErrorCode and ErrorMessage.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"on-rewarded-expired": {
+						"list-name": "On rewarded ad expired",
+						"display-text": "On rewarded ad expired ([i]{0}[/i])",
+						"description": "Triggered when a loaded rewarded ad was not shown in time. Load a new one.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"is-banner-visible": {
+						"list-name": "Is banner visible",
+						"display-text": "Banner [i]{0}[/i] is visible",
+						"description": "True if a banner is loaded and not hidden.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "The placement ID from the Unity dashboard, e.g. \"Rewarded_Android\"."
+							}
+						}
+					},
+					"on-banner-loaded": {
+						"list-name": "On banner loaded",
+						"display-text": "On banner loaded ([i]{0}[/i])",
+						"description": "Triggered when a banner ad has loaded.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"on-banner-load-failed": {
+						"list-name": "On banner failed to load",
+						"display-text": "On banner failed to load ([i]{0}[/i])",
+						"description": "Triggered when a banner ad could not be loaded. See ErrorCode and ErrorMessage.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"on-banner-impression": {
+						"list-name": "On banner impression",
+						"display-text": "On banner impression ([i]{0}[/i])",
+						"description": "Triggered when Unity counts an impression for a banner ad.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"on-banner-clicked": {
+						"list-name": "On banner clicked",
+						"display-text": "On banner clicked ([i]{0}[/i])",
+						"description": "Triggered when the player clicks a banner ad.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"on-banner-show-failed": {
+						"list-name": "On banner failed to show",
+						"display-text": "On banner failed to show ([i]{0}[/i])",
+						"description": "Triggered when a loaded banner ad could not be shown. The banner is removed.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					},
+					"on-banner-expired": {
+						"list-name": "On banner expired",
+						"display-text": "On banner expired ([i]{0}[/i])",
+						"description": "Triggered when a loaded banner ad has expired. The banner is removed, so load a new one.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "Only trigger for this placement ID. Leave empty for any placement."
+							}
+						}
+					}
+				},
+				"actions": {
+					"initialize": {
+						"list-name": "Initialize",
+						"display-text": "Initialize Unity Ads",
+						"description": "Initialize the Unity Ads SDK. Only needed if the 'Initialize on start' property is off, or to try again after a failure."
+					},
+					"set-user-consent": {
+						"list-name": "Set user consent",
+						"display-text": "Set user consent to [b]{0}[/b]",
+						"description": "Tell Unity whether the player agreed to personalized ads. Use for opt-in laws such as GDPR, and for the App Tracking Transparency answer on iOS.",
+						"params": {
+							"state": {
+								"name": "State",
+								"desc": "The player's answer.",
+								"items": {
+									"yes": "granted",
+									"no": "denied"
+								}
+							}
+						}
+					},
+					"set-user-opt-out": {
+						"list-name": "Set user opt-out",
+						"display-text": "Set user opt-out to [b]{0}[/b]",
+						"description": "Tell Unity whether the player opted out of data collection. Use for opt-out laws such as CCPA and other US state laws.",
+						"params": {
+							"state": {
+								"name": "State",
+								"desc": "The player's choice.",
+								"items": {
+									"yes": "opted out",
+									"no": "not opted out"
+								}
+							}
+						}
+					},
+					"set-non-behavioral": {
+						"list-name": "Set non-behavioral ads",
+						"display-text": "Set non-behavioral ads only to [b]{0}[/b]",
+						"description": "Restrict this player to contextual ads, e.g. after an age gate. For games aimed at children use the 'Child-directed' property instead.",
+						"params": {
+							"state": {
+								"name": "State",
+								"desc": "Whether to restrict this player to contextual ads.",
+								"items": {
+									"yes": "on",
+									"no": "off"
+								}
+							}
+						}
+					},
+					"request-tracking": {
+						"list-name": "Request tracking permission",
+						"display-text": "Request tracking permission",
+						"description": "Show the iOS App Tracking Transparency prompt. iOS only shows it once per install. On Android this completes immediately."
+					},
+					"load-interstitial": {
+						"list-name": "Load interstitial",
+						"display-text": "Load interstitial [i]{0}[/i]",
+						"description": "Load an interstitial ad so that it is ready to show. Each load can be shown once.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "The placement ID from the Unity dashboard, e.g. \"Rewarded_Android\"."
+							}
+						}
+					},
+					"show-interstitial": {
+						"list-name": "Show interstitial",
+						"display-text": "Show interstitial [i]{0}[/i]",
+						"description": "Show a loaded interstitial ad. As an async action, it completes when the ad closes.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "The placement ID from the Unity dashboard, e.g. \"Rewarded_Android\"."
+							}
+						}
+					},
+					"load-rewarded": {
+						"list-name": "Load rewarded ad",
+						"display-text": "Load rewarded ad [i]{0}[/i]",
+						"description": "Load a rewarded ad so that it is ready to show. Each load can be shown once.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "The placement ID from the Unity dashboard, e.g. \"Rewarded_Android\"."
+							}
+						}
+					},
+					"show-rewarded": {
+						"list-name": "Show rewarded ad",
+						"display-text": "Show rewarded ad [i]{0}[/i] (server ID: [i]{1}[/i])",
+						"description": "Show a loaded rewarded ad. As an async action, it completes when the ad closes.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "The placement ID from the Unity dashboard, e.g. \"Rewarded_Android\"."
+							},
+							"server-id": {
+								"name": "Server ID",
+								"desc": "Optional. Sent to your server as 'sid' if you use Unity's server-to-server reward callbacks."
+							}
+						}
+					},
+					"load-banner": {
+						"list-name": "Load banner",
+						"display-text": "Load banner [i]{0}[/i] ([b]{1}[/b], [b]{2}[/b], [b]{3}[/b])",
+						"description": "Load a banner ad over the game. Each placement has one banner, and loading it again replaces it. Use several placements for several banners.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "The placement ID from the Unity dashboard, e.g. \"Rewarded_Android\"."
+							},
+							"size": {
+								"name": "Size",
+								"desc": "The size of the banner in dp or points. Automatic picks a banner, full banner or leaderboard to fit the screen.",
+								"items": {
+									"auto": "Automatic",
+									"banner": "Banner (320x50)",
+									"full-banner": "Full banner (468x60)",
+									"leaderboard": "Leaderboard (728x90)",
+									"medium-rectangle": "Medium rectangle (300x250)"
+								}
+							},
+							"position": {
+								"name": "Position",
+								"desc": "Where on the screen to place the banner, inside the safe area.",
+								"items": {
+									"top-left": "Top left",
+									"top": "Top",
+									"top-right": "Top right",
+									"left": "Left",
+									"center": "Center",
+									"right": "Right",
+									"bottom-left": "Bottom left",
+									"bottom": "Bottom",
+									"bottom-right": "Bottom right"
+								}
+							},
+							"visibility": {
+								"name": "Visibility",
+								"desc": "Whether to show the banner as soon as it has loaded.",
+								"items": {
+									"visible": "visible",
+									"hidden": "hidden"
+								}
+							}
+						}
+					},
+					"show-banner": {
+						"list-name": "Show banner",
+						"display-text": "Show banner [i]{0}[/i]",
+						"description": "Show a banner that was hidden or loaded hidden.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "The placement ID from the Unity dashboard, e.g. \"Rewarded_Android\"."
+							}
+						}
+					},
+					"hide-banner": {
+						"list-name": "Hide banner",
+						"display-text": "Hide banner [i]{0}[/i]",
+						"description": "Hide a banner but keep it loaded.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "The placement ID from the Unity dashboard, e.g. \"Rewarded_Android\"."
+							}
+						}
+					},
+					"remove-banner": {
+						"list-name": "Remove banner",
+						"display-text": "Remove banner [i]{0}[/i]",
+						"description": "Remove a banner completely.",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "The placement ID from the Unity dashboard, e.g. \"Rewarded_Android\"."
+							}
+						}
+					}
+				},
+				"expressions": {
+					"placement-id": {
+						"description": "The placement ID of the most recent ad event.",
+						"translated-name": "PlacementID"
+					},
+					"error-code": {
+						"description": "The Unity Ads code of the most recent error, e.g. 52100 for no fill. Negative codes come from this addon: -1 not available on this platform, -2 no ad loaded.",
+						"translated-name": "ErrorCode"
+					},
+					"error-message": {
+						"description": "The message of the most recent error.",
+						"translated-name": "ErrorMessage"
+					},
+					"sdk-version": {
+						"description": "The version of the Unity Ads SDK, once it is initialized.",
+						"translated-name": "SDKVersion"
+					},
+					"tracking-status": {
+						"description": "The iOS tracking permission: \"authorized\", \"denied\", \"restricted\", \"not-determined\", or \"not-applicable\" on Android. Empty until requested.",
+						"translated-name": "TrackingStatus"
+					},
+					"ad-result": {
+						"description": "How the most recent interstitial or rewarded ad ended: \"completed\" or \"skipped\".",
+						"translated-name": "AdResult"
+					},
+					"banner-width": {
+						"description": "The width of a visible banner in CSS pixels, or 0 if it is not visible.",
+						"translated-name": "BannerWidth",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "The placement ID from the Unity dashboard, e.g. \"Rewarded_Android\"."
+							}
+						}
+					},
+					"banner-height": {
+						"description": "The height of a visible banner in CSS pixels, or 0 if it is not visible.",
+						"translated-name": "BannerHeight",
+						"params": {
+							"placement": {
+								"name": "Placement ID",
+								"desc": "The placement ID from the Unity dashboard, e.g. \"Rewarded_Android\"."
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
