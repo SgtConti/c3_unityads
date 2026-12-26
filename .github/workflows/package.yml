@@ -20,7 +20,7 @@ jobs:
           node-version: 22
 
       - name: Test
-        run: node --test tests/
+        run: node --test tests/*.test.mjs
 
       - name: Check and package addon
         run: echo "PKG=$(python3 tools/build.py)" >> "$GITHUB_ENV"

@@ -166,8 +166,8 @@ From this addon: -1 not available on this platform, -2 no ad loaded.
 ## Development
 
 ```
-node --test tests/       # runs the addon against a fake native plugin (Node 20.19+)
-python3 tools/build.py   # checks IDs, strings and versions, then writes dist/
+node --test tests/*.test.mjs   # runs the addon against a fake native plugin (Node 20.19+)
+python3 tools/build.py         # checks IDs, strings and versions, then writes dist/
 ```
 
 When the native plugin changes, raise its version in `package.json`, `plugin.xml` and `addon/plugin.js`,
